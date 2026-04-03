@@ -124,8 +124,8 @@ class EventDrivenBacktester:
             starting_balance=STARTING_BALANCE,
             annualization_factor=annualization_factor(self.interval),
         )
-        monthly_returns = equity_curve.resample("ME").last().pct_change().fillna(0.0)
-        yearly_returns = equity_curve.resample("YE").last().pct_change().fillna(0.0)
+        monthly_returns = equity_curve.resample("M").last().pct_change().fillna(0.0)
+        yearly_returns = equity_curve.resample("Y").last().pct_change().fillna(0.0)
         return BacktestResult(
             symbol=self.symbol,
             interval=self.interval,
