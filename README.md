@@ -30,7 +30,7 @@ What makes the strategy interesting is not that it is complicated. It is the opp
 ## Quick Start
 
 ```bash
-git clone https://github.com/<your-account>/soxl-momentum-strategy.git
+git clone https://github.com/Maxlovinger/soxl-momentum-strategy.git
 cd soxl-momentum-strategy
 python3 -m venv .venv
 source .venv/bin/activate
