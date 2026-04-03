@@ -1,0 +1,8 @@
+{
+  "simulation_count": 10000,
+  "median_final_balance": 15.57,
+  "p5_final_balance": 0.36,
+  "p95_final_balance": 837.73,
+  "probability_of_profit": 0.0434,
+  "probability_of_gt_20pct_return": 0.038
+}

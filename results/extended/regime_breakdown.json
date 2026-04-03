@@ -1,0 +1,16 @@
+[
+  {
+    "regime": "trending_down_high_vol",
+    "trades": 128,
+    "total_pnl": -518.003198,
+    "avg_pnl": -4.046899984375,
+    "win_rate": 0.375
+  },
+  {
+    "regime": "trending_up_high_vol",
+    "trades": 185,
+    "total_pnl": -462.42024899999996,
+    "avg_pnl": -2.4995689135135133,
+    "win_rate": 0.23243243243243245
+  }
+]

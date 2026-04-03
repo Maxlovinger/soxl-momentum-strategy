@@ -1,0 +1,52 @@
+[
+  {
+    "symbol": "SOXL",
+    "strategy_return_pct": 0.3819,
+    "strategy_final_balance": 1381.89,
+    "strategy_sharpe": 13.6859,
+    "strategy_max_drawdown_pct": 0.1,
+    "strategy_win_rate": 0.6667,
+    "strategy_total_trades": 9,
+    "buy_hold_return_pct": -0.0249
+  },
+  {
+    "symbol": "TQQQ",
+    "strategy_return_pct": 0.2163,
+    "strategy_final_balance": 1216.34,
+    "strategy_sharpe": 15.0952,
+    "strategy_max_drawdown_pct": 0.0469,
+    "strategy_win_rate": 0.6667,
+    "strategy_total_trades": 9,
+    "buy_hold_return_pct": -0.0395
+  },
+  {
+    "symbol": "FNGU",
+    "strategy_return_pct": 0.3156,
+    "strategy_final_balance": 1315.59,
+    "strategy_sharpe": 18.0143,
+    "strategy_max_drawdown_pct": 0.053,
+    "strategy_win_rate": 0.8571,
+    "strategy_total_trades": 7,
+    "buy_hold_return_pct": -0.0874
+  },
+  {
+    "symbol": "QQQ",
+    "strategy_return_pct": 0.0312,
+    "strategy_final_balance": 1031.24,
+    "strategy_sharpe": 11.5791,
+    "strategy_max_drawdown_pct": 0.011,
+    "strategy_win_rate": 0.6667,
+    "strategy_total_trades": 9,
+    "buy_hold_return_pct": -0.0092
+  },
+  {
+    "symbol": "SPY",
+    "strategy_return_pct": 0.0275,
+    "strategy_final_balance": 1027.46,
+    "strategy_sharpe": 11.7622,
+    "strategy_max_drawdown_pct": 0.0108,
+    "strategy_win_rate": 0.7143,
+    "strategy_total_trades": 7,
+    "buy_hold_return_pct": -0.0018
+  }
+]

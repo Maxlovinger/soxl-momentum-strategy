@@ -1,0 +1,30 @@
+[
+  {
+    "symbol": "SOXL",
+    "final_balance": 79863.74,
+    "total_return_pct": 78.8637,
+    "cagr": 0.3136,
+    "max_drawdown_pct": 0.9051
+  },
+  {
+    "symbol": "QQQ",
+    "final_balance": 11456.16,
+    "total_return_pct": 10.4562,
+    "cagr": 0.0943,
+    "max_drawdown_pct": 0.8296
+  },
+  {
+    "symbol": "SPY",
+    "final_balance": 14926.43,
+    "total_return_pct": 13.9264,
+    "cagr": 0.0849,
+    "max_drawdown_pct": 0.5647
+  },
+  {
+    "symbol": "TQQQ",
+    "final_balance": 200345.86,
+    "total_return_pct": 199.3459,
+    "cagr": 0.3888,
+    "max_drawdown_pct": 0.8175
+  }
+]

@@ -68,7 +68,7 @@ def main() -> None:
     regimes = classify_regimes(soxl)
     trades = result.trades.copy()
     if not trades.empty:
-        trades["entry_date"] = pd.to_datetime(trades["entry_time"]).dt.tz_convert("America/New_York").dt.normalize()
+        trades["entry_date"] = pd.to_datetime(trades["entry_time"], utc=True).dt.tz_convert("America/New_York").dt.normalize()
         regimes = regimes.copy()
         regimes["entry_date"] = regimes.index.normalize()
         merged = trades.merge(regimes[["entry_date", "regime"]], on="entry_date", how="left")
@@ -89,4 +89,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

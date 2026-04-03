@@ -57,8 +57,12 @@ def fetch_yfinance(request: DataRequest) -> pd.DataFrame:
 
     ensure_directory(DATA_CACHE_DIR)
     cache_path = DATA_CACHE_DIR / cache_name(request)
+    legacy_cache_path = DATA_CACHE_DIR / f"{request.symbol.upper()}_{request.interval}.csv"
     if cache_path.exists():
-        frame = pd.read_csv(cache_path, index_col=0, skiprows=[1] if request.interval != "1d" else None)
+        frame = pd.read_csv(cache_path, index_col=0, skiprows=[1])
+    elif legacy_cache_path.exists():
+        frame = pd.read_csv(legacy_cache_path, index_col=0, skiprows=[1])
+        frame.to_csv(cache_path)
     else:
         kwargs = {
             "interval": request.interval,
@@ -78,7 +82,7 @@ def fetch_yfinance(request: DataRequest) -> pd.DataFrame:
             kwargs["prepost"] = True
         frame = yf.download(request.symbol, **kwargs)
         frame.to_csv(cache_path)
-        frame = pd.read_csv(cache_path, index_col=0, skiprows=[1] if request.interval != "1d" else None)
+        frame = pd.read_csv(cache_path, index_col=0, skiprows=[1])
     return frame
 
 
@@ -188,11 +192,14 @@ def normalize_ohlcv(frame: pd.DataFrame) -> pd.DataFrame:
     if isinstance(out.columns, pd.MultiIndex):
         out.columns = out.columns.get_level_values(0)
     out.columns = [str(column).title() for column in out.columns]
-    out.index = pd.to_datetime(out.index, utc=True, errors="coerce")
+    out.index = pd.to_datetime(out.index.astype(str), utc=True, errors="coerce", format="mixed")
     out = out[~out.index.isna()].copy()
     out.index = out.index.tz_convert(DEFAULT_TIMEZONE) if out.index.tz is not None else out.index.tz_localize(DEFAULT_TIMEZONE)
     keep = [column for column in ["Open", "High", "Low", "Close", "Volume"] if column in out.columns]
     out = out[keep].copy().dropna(subset=["Open", "High", "Low", "Close"])
+    for column in keep:
+        out[column] = pd.to_numeric(out[column], errors="coerce")
+    out = out.dropna(subset=["Open", "High", "Low", "Close"])
     out = out.sort_index()
     return out
 
@@ -202,4 +209,3 @@ def cache_name(request: DataRequest) -> str:
 
     suffix = request.period or request.start or "max"
     return f"{request.symbol.lower()}_{request.interval}_{suffix}.csv"
-

@@ -54,7 +54,9 @@ class EventDrivenBacktester:
             current = signal_frame.iloc[i]
             previous = signal_frame.iloc[i - 1]
             timestamp = signal_frame.index[i]
-            desired_position = int(previous["exposure"])
+            is_new_session = current["session_date"] != previous["session_date"]
+            session_reset = bool(previous.get("flat_at_session_end", False))
+            desired_position = 0 if (is_new_session and session_reset) else int(previous["exposure"])
 
             if open_trade is not None and self._should_exit_due_to_signal(open_trade, desired_position):
                 exit_price = self._slipped_open_price(float(current["Open"]), open_trade["side"])
@@ -183,4 +185,3 @@ class EventDrivenBacktester:
             "reason": reason,
             "signal_triggered": int(trade["entry_reason"]),
         }
-

@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+import json
 
 import numpy as np
-import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -18,13 +18,12 @@ def main() -> None:
     """Bootstrap trade outcomes to estimate path dispersion."""
 
     source = RESULTS_DIR / "extended" / "soxl_daily_adapted_10yr.json"
-    payload = pd.read_json(source)
-    trades = pd.DataFrame(payload.loc["trades"].item())
-    if trades.empty:
+    payload = json.loads(source.read_text(encoding="utf-8"))
+    trades = payload.get("trades", [])
+    if not trades:
         write_json(RESULTS_DIR / "monte_carlo" / "mc_results.json", {"error": "No trades available for simulation."})
         return
-
-    trade_returns = trades["pnl_percent"].to_numpy()
+    trade_returns = np.array([trade["pnl_percent"] for trade in trades], dtype=float)
     simulations = []
     rng = np.random.default_rng(42)
     for _ in range(10000):

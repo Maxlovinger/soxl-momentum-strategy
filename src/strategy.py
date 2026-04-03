@@ -142,9 +142,9 @@ class SOXLMomentumStrategy:
         eligible = frame["minute_from_open"] % self.config.decision_cadence_minutes == 0
         eligible &= frame["time"].between(self.config.start_time, self.config.end_time)
 
-        exposure = pd.Series(np.nan, index=frame.index, dtype=float)
+        exposure = pd.Series(0, index=frame.index, dtype=int)
         exposure.loc[eligible] = raw_signal.loc[eligible]
-        exposure = exposure.ffill().fillna(0).astype(int)
+        exposure = exposure.replace(0, np.nan).ffill().fillna(0).astype(int)
 
         frame["signal"] = raw_signal
         frame["exposure"] = exposure
@@ -166,12 +166,14 @@ class SOXLMomentumStrategy:
         frame["fair_value"] = sma(frame["Close"], self.config.fair_value_period)
         frame["prev_close"] = frame["Close"].shift(1)
         frame["atr_pct"] = frame["atr"] / frame["Close"]
+        frame["daily_momentum"] = frame["Close"].pct_change(self.config.lookback)
         frame["upper_band"] = frame["prev_close"] * (1 + self.config.breakout_multiplier * frame["atr_pct"].shift(1))
         frame["lower_band"] = frame["prev_close"] * (1 - self.config.breakout_multiplier * frame["atr_pct"].shift(1))
 
         raw_signal = pd.Series(0, index=frame.index, dtype=int)
-        long_condition = (frame["Close"] > frame["upper_band"]) & (frame["Close"] > frame["fair_value"])
-        short_condition = (frame["Close"] < frame["lower_band"]) & (frame["Close"] < frame["fair_value"])
+        threshold = self.config.breakout_multiplier * frame["atr_pct"].shift(1)
+        long_condition = (frame["daily_momentum"] > threshold) & (frame["Close"] > frame["fair_value"])
+        short_condition = (frame["daily_momentum"] < -threshold) & (frame["Close"] < frame["fair_value"])
         if not self.config.allow_short:
             short_condition &= False
 
@@ -190,5 +192,4 @@ class SOXLMomentumStrategy:
         frame["flat_at_session_end"] = False
         frame["stop_offset"] = frame["atr"] * self.config.atr_stop_multiplier
         frame["target_offset"] = frame["atr"] * self.config.atr_target_multiplier
-        return frame.dropna(subset=["upper_band", "lower_band", "fair_value", "atr"]).copy()
-
+        return frame.dropna(subset=["upper_band", "lower_band", "fair_value", "atr", "daily_momentum"]).copy()

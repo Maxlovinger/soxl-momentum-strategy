@@ -65,7 +65,7 @@ def main() -> None:
         buy_hold = frame["Close"].iloc[-1] / frame["Close"].iloc[0] - 1
         write_json(primary_dir / f"{symbol.lower()}_1m_results.json", result_payload(result, buy_hold))
 
-    combined = pd.concat({symbol: result.equity_curve for symbol, result in results.items()}, axis=1).sort_index().ffill().dropna()
+    combined = pd.concat({symbol: result.equity_curve for symbol, result in results.items()}, axis=1, sort=True).sort_index().ffill().dropna()
     rebased = combined.apply(lambda column: column / column.iloc[0])
     basket = rebased.mean(axis=1) * 1000.0
     basket_payload = {
@@ -79,4 +79,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
